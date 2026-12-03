@@ -1,9 +1,12 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
+
 const pool = require("./db");
 const { loginUser } = require("./auth");
 const authenticateToken = require("./middleware/authMiddleware");
 const requireRole = require("./middleware/roleMiddleware");
+
 const itemRoutes = require("./routes/itemRoutes");
 const stockRoutes = require("./routes/stockRoutes");
 const requestRoutes = require("./routes/requestRoutes");
@@ -11,10 +14,27 @@ const supervisorRoutes = require("./routes/supervisorRoutes");
 const maintenanceRoutes = require("./routes/maintenanceRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const reportRoutes = require("./routes/reportRoutes");
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+
+// =====================================================
+// STATIC UPLOADS
+// =====================================================
+
+// Allows uploaded supporting documents to be accessed
+// using:
+// http://localhost:3000/uploads/requests/filename.pdf
+
+app.use(
+    "/uploads",
+    express.static(
+        path.join(__dirname, "../uploads")
+    )
+);
 
 
 // ===============================
@@ -57,11 +77,12 @@ app.get("/api/db-test", async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("DB TEST ERROR:", error);
 
         res.status(500).json({
             status: "ERROR",
-            message: "MySQL connection failed"
+            message: "MySQL connection failed",
+            error: error.message
         });
     }
 });
@@ -82,18 +103,28 @@ app.post("/api/auth/login", async (req, res) => {
             });
         }
 
+        console.log("Login attempt:", email);
+
         // Check user and password
         const result = await loginUser(email, password);
 
         // Invalid login
         if (!result) {
+            console.log("Login rejected:", email);
+
             return res.status(401).json({
                 message: "Invalid email or password"
             });
         }
 
+        console.log("Login successful:", {
+            email: email,
+            role: result.role,
+            userId: result.userId
+        });
+
         // Successful login
-        res.json({
+        return res.json({
             message: "Login successful",
             token: result.token,
             role: result.role,
@@ -102,10 +133,11 @@ app.post("/api/auth/login", async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("LOGIN API ERROR:", error);
 
-        res.status(500).json({
-            message: "Login failed"
+        return res.status(500).json({
+            message: "Login failed",
+            error: error.message
         });
     }
 });
@@ -205,12 +237,49 @@ app.use(
     authenticateToken,
     itemRoutes
 );
-app.use("/api/stock", authenticateToken, stockRoutes);
-app.use("/api/requests", authenticateToken, requestRoutes);
-app.use("/api/supervisor", authenticateToken, supervisorRoutes);
-app.use("/api/maintenance", authenticateToken, maintenanceRoutes);
-app.use("/api/dashboard", authenticateToken, dashboardRoutes);
-app.use("/api/reports", authenticateToken, reportRoutes);
+
+
+app.use(
+    "/api/stock",
+    authenticateToken,
+    stockRoutes
+);
+
+
+app.use(
+    "/api/requests",
+    authenticateToken,
+    requestRoutes
+);
+
+
+app.use(
+    "/api/supervisor",
+    authenticateToken,
+    supervisorRoutes
+);
+
+
+app.use(
+    "/api/maintenance",
+    authenticateToken,
+    maintenanceRoutes
+);
+
+
+app.use(
+    "/api/dashboard",
+    authenticateToken,
+    dashboardRoutes
+);
+
+
+app.use(
+    "/api/reports",
+    authenticateToken,
+    reportRoutes
+);
+
 
 // ===============================
 // START SERVER

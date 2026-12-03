@@ -12,11 +12,974 @@ body {
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  color: #1f2937;
+  background: #0d0620;
+  color: #f8f5ff;
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+
+/* =========================================================
+   REQUESTER - CREATE NEW REQUISITION
+   PREMIUM DARK PURPLE / GLASSMORPHISM THEME
+   ========================================================= */
+
+
+/* =========================================================
+   MAIN FORM CARD
+   ========================================================= */
+
+.form-panel-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 1150px;
+
+  margin: 30px auto 50px;
+  padding: 0 !important;
+
+  background:
+    linear-gradient(145deg,
+      rgba(35, 15, 65, 0.97),
+      rgba(17, 7, 40, 0.99)) !important;
+
+  border: 1px solid rgba(168, 85, 247, 0.38) !important;
+  border-radius: 24px !important;
+
+  box-shadow:
+    0 25px 80px rgba(5, 0, 20, 0.55),
+    0 0 45px rgba(139, 92, 246, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  overflow: hidden;
+}
+
+
+/* Decorative purple glow */
+
+.form-panel-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -180px;
+  right: -150px;
+
+  width: 400px;
+  height: 400px;
+
+  background:
+    radial-gradient(circle,
+      rgba(168, 85, 247, 0.20) 0%,
+      rgba(124, 58, 237, 0.08) 45%,
+      transparent 70%);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.form-panel-card .panel-header {
+  position: relative;
+
+  padding: 32px 38px 30px !important;
+
+  background:
+    linear-gradient(135deg,
+      rgba(30, 15, 65, 0.96),
+      rgba(53, 22, 100, 0.75),
+      rgba(22, 12, 50, 0.96)) !important;
+
+  border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+
+  overflow: hidden;
+}
+
+
+/* Header glow */
+
+.form-panel-card .panel-header::after {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  right: -80px;
+  top: -140px;
+
+  background:
+    radial-gradient(circle,
+      rgba(168, 85, 247, 0.25),
+      transparent 70%);
+
+  pointer-events: none;
+}
+
+
+/* Title */
+
+.form-panel-card .panel-title {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 0 0 8px !important;
+
+  color: #ffffff !important;
+
+  font-size: 30px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: -0.5px;
+
+  text-shadow:
+    0 0 25px rgba(168, 85, 247, 0.25);
+}
+
+
+/* Subtitle */
+
+.form-panel-card .panel-subtitle {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 0 !important;
+
+  color: #b9add3 !important;
+
+  font-size: 15px !important;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   FORM CONTENT
+   ========================================================= */
+
+.form-panel-card .request-lines-container {
+  margin: 28px 36px 0;
+  padding: 26px;
+
+  background:
+    linear-gradient(135deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.025)) !important;
+
+  border: 1px solid rgba(168, 85, 247, 0.25) !important;
+
+  border-radius: 20px !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   ITEM + QUANTITY ROW
+   ========================================================= */
+
+.form-panel-card .request-line-row {
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 2fr) minmax(220px, 0.8fr) auto;
+
+  gap: 22px;
+
+  align-items: end;
+
+  padding: 20px;
+
+  margin-bottom: 16px;
+
+  background:
+    linear-gradient(135deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.018)) !important;
+
+  border: 1px solid rgba(139, 92, 246, 0.20) !important;
+
+  border-radius: 16px !important;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* Hover */
+
+.form-panel-card .request-line-row:hover {
+  border-color: rgba(168, 85, 247, 0.48) !important;
+
+  box-shadow:
+    0 10px 35px rgba(124, 58, 237, 0.10);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   FORM GROUPS
+   ========================================================= */
+
+.form-panel-card .form-group {
+  margin-bottom: 24px;
+}
+
+.form-panel-card .request-line-row .form-group {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+.form-panel-card .form-group label {
+  display: block;
+
+  margin-bottom: 9px !important;
+
+  color: #ddd5ec !important;
+
+  font-size: 14px !important;
+
+  font-weight: 700 !important;
+
+  letter-spacing: 0.1px;
+}
+
+
+/* Required star */
+
+.form-panel-card .form-group label::after {
+  color: #f472b6;
+}
+
+
+/* =========================================================
+   INPUTS / SELECT / TEXTAREA
+   ========================================================= */
+
+.form-panel-card select,
+.form-panel-card input[type="number"],
+.form-panel-card textarea {
+  width: 100% !important;
+
+  color: #f8f5ff !important;
+
+  background:
+    rgba(13, 7, 35, 0.78) !important;
+
+  border: 1px solid rgba(167, 139, 250, 0.30) !important;
+
+  border-radius: 13px !important;
+
+  outline: none !important;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+
+/* Select */
+
+.form-panel-card select {
+  min-height: 56px;
+
+  padding: 0 16px !important;
+
+  font-size: 15px !important;
+
+  cursor: pointer;
+
+  appearance: auto;
+}
+
+
+/* Quantity */
+
+.form-panel-card input[type="number"] {
+  min-height: 56px;
+
+  padding: 0 16px !important;
+
+  font-size: 15px !important;
+}
+
+
+/* Textarea */
+
+.form-panel-card textarea {
+  min-height: 150px;
+
+  padding: 17px 18px !important;
+
+  font-size: 15px !important;
+
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+
+/* Placeholder */
+
+.form-panel-card input::placeholder,
+.form-panel-card textarea::placeholder {
+  color: #9185aa !important;
+
+  opacity: 1;
+}
+
+
+/* Focus */
+
+.form-panel-card select:focus,
+.form-panel-card input[type="number"]:focus,
+.form-panel-card textarea:focus {
+  border-color: #a855f7 !important;
+
+  background:
+    rgba(20, 10, 48, 0.95) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(168, 85, 247, 0.12),
+    0 0 25px rgba(139, 92, 246, 0.12);
+
+  outline: none !important;
+}
+
+
+/* =========================================================
+   REMOVE ITEM BUTTON
+   ========================================================= */
+
+.form-panel-card .btn-icon-danger {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #ffb4c0 !important;
+
+  background:
+    rgba(239, 68, 68, 0.10) !important;
+
+  border:
+    1px solid rgba(248, 113, 113, 0.25) !important;
+
+  border-radius: 11px !important;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.form-panel-card .btn-icon-danger:hover {
+  color: #ffffff !important;
+
+  background:
+    rgba(239, 68, 68, 0.25) !important;
+
+  border-color:
+    rgba(248, 113, 113, 0.60) !important;
+
+  transform: scale(1.05);
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.form-panel-card .request-builder-actions {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin: 20px 36px 0;
+}
+
+
+/* =========================================================
+   ADD ANOTHER ITEM
+   ========================================================= */
+
+.form-panel-card .btn-secondary {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+
+  padding: 0 22px !important;
+
+  color: #eee7ff !important;
+
+  background:
+    linear-gradient(135deg,
+      rgba(124, 58, 237, 0.30),
+      rgba(79, 70, 229, 0.18)) !important;
+
+  border:
+    1px solid rgba(168, 85, 247, 0.45) !important;
+
+  border-radius: 12px !important;
+
+  font-size: 14px !important;
+
+  font-weight: 700 !important;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-panel-card .btn-secondary:hover {
+  transform: translateY(-2px);
+
+  border-color:
+    rgba(192, 132, 252, 0.85) !important;
+
+  background:
+    linear-gradient(135deg,
+      rgba(139, 92, 246, 0.55),
+      rgba(99, 102, 241, 0.35)) !important;
+
+  box-shadow:
+    0 8px 25px rgba(139, 92, 246, 0.22);
+}
+
+
+/* =========================================================
+   REASON FOR REQUEST
+   ========================================================= */
+
+.form-panel-card>.form-group {
+  margin-left: 36px;
+  margin-right: 36px;
+
+  margin-top: 28px;
+}
+
+
+/* Character counter */
+
+.form-panel-card .text-secondary {
+  color: #a99dbd !important;
+
+  font-size: 12px !important;
+
+  line-height: 1.5;
+}
+
+.form-panel-card textarea+.text-secondary {
+  display: block;
+
+  margin-top: 8px;
+
+  text-align: right;
+}
+
+
+/* =========================================================
+   SUPPORTING DOCUMENT
+   ========================================================= */
+
+.form-panel-card #supporting-document {
+  margin-top: 30px;
+}
+
+
+/* Supporting document label */
+
+.form-panel-card #supporting-document label::after {
+  content: " *";
+
+  color: #f472b6;
+
+  font-weight: 800;
+}
+
+
+/* File input */
+
+.form-panel-card #supporting-document input[type="file"] {
+  width: 100% !important;
+
+  padding: 12px !important;
+
+  color: #c9bfd8 !important;
+
+  background:
+    rgba(13, 7, 35, 0.72) !important;
+
+  border:
+    1px dashed rgba(236, 72, 153, 0.55) !important;
+
+  border-radius: 14px !important;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* File hover */
+
+.form-panel-card #supporting-document input[type="file"]:hover {
+  border-color: #c084fc !important;
+
+  background:
+    rgba(30, 15, 65, 0.85) !important;
+
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.08);
+}
+
+
+/* File focus */
+
+.form-panel-card #supporting-document input[type="file"]:focus {
+  border-color: #a855f7 !important;
+
+  box-shadow:
+    0 0 0 3px rgba(168, 85, 247, 0.10),
+    0 0 25px rgba(168, 85, 247, 0.10);
+
+  outline: none;
+}
+
+
+/* Browser Choose File button */
+
+.form-panel-card #supporting-document input[type="file"]::file-selector-button {
+  margin-right: 14px;
+
+  padding: 10px 18px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(135deg,
+      #7c3aed,
+      #a855f7);
+
+  border: none;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Choose File hover */
+
+.form-panel-card #supporting-document input[type="file"]::file-selector-button:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 18px rgba(168, 85, 247, 0.30);
+}
+
+
+/* Selected document */
+
+.form-panel-card .selected-document {
+  display: flex;
+
+  align-items: center;
+
+  margin-top: 12px;
+
+  padding: 12px 15px;
+
+  color: #dcd4e8 !important;
+
+  background:
+    rgba(139, 92, 246, 0.09) !important;
+
+  border:
+    1px solid rgba(139, 92, 246, 0.20) !important;
+
+  border-radius: 10px !important;
+
+  font-size: 13px;
+}
+
+
+/* Supporting document helper text */
+
+.form-panel-card #supporting-document .text-secondary {
+  display: block;
+
+  margin-top: 10px;
+
+  color: #988da9 !important;
+
+  font-size: 12px !important;
+}
+
+
+/* =========================================================
+   CREATE REQUISITION BUTTON
+   ========================================================= */
+
+.form-panel-card .request-builder-actions:last-of-type {
+  justify-content: flex-end;
+
+  padding-top: 8px;
+
+  margin-top: 10px;
+
+  margin-bottom: 28px;
+}
+
+
+/* Main button */
+
+.form-panel-card .btn-primary {
+  position: relative;
+
+  min-height: 54px;
+
+  padding: 0 30px !important;
+
+  color: #ffffff !important;
+
+  background:
+    linear-gradient(135deg,
+      #ec4899 0%,
+      #a855f7 48%,
+      #7c3aed 100%) !important;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.16) !important;
+
+  border-radius: 14px !important;
+
+  font-size: 15px !important;
+
+  font-weight: 800 !important;
+
+  letter-spacing: 0.1px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(168, 85, 247, 0.28),
+    0 0 25px rgba(236, 72, 153, 0.12);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+
+/* Button hover */
+
+.form-panel-card .btn-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 15px 40px rgba(168, 85, 247, 0.40),
+    0 0 35px rgba(236, 72, 153, 0.20);
+}
+
+
+/* Button active */
+
+.form-panel-card .btn-primary:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+
+/* Disabled */
+
+.form-panel-card .btn-primary:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
+
+.form-panel-card .success-message {
+  margin: 0 36px 28px;
+
+  padding: 14px 17px;
+
+  color: #b7f7d2 !important;
+
+  background:
+    rgba(34, 197, 94, 0.10) !important;
+
+  border:
+    1px solid rgba(74, 222, 128, 0.28) !important;
+
+  border-radius: 12px !important;
+
+  font-size: 13px !important;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+   ========================================================= */
+
+.form-panel-card .error-message {
+  margin: 0 36px 28px;
+
+  padding: 14px 17px;
+
+  color: #ffc4cc !important;
+
+  background:
+    rgba(239, 68, 68, 0.10) !important;
+
+  border:
+    1px solid rgba(248, 113, 113, 0.28) !important;
+
+  border-radius: 12px !important;
+
+  font-size: 13px !important;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.form-panel-card *::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.form-panel-card *::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.form-panel-card *::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(#7c3aed,
+      #a855f7);
+
+  border-radius: 20px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .form-panel-card {
+    margin: 20px 16px 40px;
+  }
+
+  .form-panel-card .panel-header {
+    padding: 28px 26px !important;
+  }
+
+  .form-panel-card .request-lines-container {
+    margin: 22px 24px 0;
+
+    padding: 20px;
+  }
+
+  .form-panel-card .request-line-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-panel-card .request-line-row .btn-icon-danger {
+    grid-column: 1 / -1;
+
+    width: 100%;
+  }
+
+  .form-panel-card>.form-group {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .form-panel-card .request-builder-actions {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .form-panel-card .success-message,
+  .form-panel-card .error-message {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .form-panel-card {
+    margin: 12px 10px 30px;
+
+    border-radius: 18px !important;
+  }
+
+  .form-panel-card .panel-header {
+    padding: 23px 20px !important;
+  }
+
+  .form-panel-card .panel-title {
+    font-size: 24px !important;
+  }
+
+  .form-panel-card .panel-subtitle {
+    font-size: 13px !important;
+  }
+
+  .form-panel-card .request-lines-container {
+    margin: 18px 16px 0;
+
+    padding: 15px;
+  }
+
+  .form-panel-card .request-line-row {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+
+    padding: 17px;
+  }
+
+  .form-panel-card .request-line-row .btn-icon-danger {
+    grid-column: auto;
+
+    width: 100%;
+  }
+
+  .form-panel-card>.form-group {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .form-panel-card .request-builder-actions {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .form-panel-card .request-builder-actions:last-of-type {
+    justify-content: stretch;
+  }
+
+  .form-panel-card .btn-primary {
+    width: 100%;
+  }
+
+  .form-panel-card .success-message,
+  .form-panel-card .error-message {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .form-panel-card .panel-header {
+    padding: 20px 16px !important;
+  }
+
+  .form-panel-card .panel-title {
+    font-size: 20px !important;
+  }
+
+  .form-panel-card .panel-subtitle {
+    font-size: 12px !important;
+  }
+
+  .form-panel-card .request-lines-container {
+    margin-left: 12px;
+    margin-right: 12px;
+
+    padding: 12px;
+  }
+
+  .form-panel-card>.form-group {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .form-panel-card .request-builder-actions {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .form-panel-card .success-message,
+  .form-panel-card .error-message {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
 }
