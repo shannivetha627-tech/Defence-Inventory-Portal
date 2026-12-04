@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import "./App.css";
+import "./aegis-theme.css";
 import Background3D from "./Background3D";
 
 const productImages = {
